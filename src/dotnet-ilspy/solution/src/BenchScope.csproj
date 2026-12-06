@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AssemblyName>BenchScope</AssemblyName>
+    <RootNamespace>BenchScope</RootNamespace>
+    <Version>3.2.1</Version>
+    <InformationalVersion>3.2.1+4f9c2e1</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>BenchLab Instruments</Company>
+    <Product>BenchScope Pro</Product>
+    <Copyright>(c) 2025 BenchLab Instruments</Copyright>
+    <UseAppHost>false</UseAppHost>
+    <!-- Run on .NET 8 or anything newer the student has installed. -->
+    <RollForward>Major</RollForward>
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+    <!-- Make the build path look like the (made-up) developer's machine, as it would in a real release. -->
+    <PathMap>$(MSBuildProjectDirectory)=C:\Users\mkowalski\source\repos\BenchScope\BenchScope</PathMap>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\cloud.bin" LogicalName="BenchScope.Resources.cloud.bin" />
+  </ItemGroup>
+</Project>

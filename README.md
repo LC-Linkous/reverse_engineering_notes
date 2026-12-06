@@ -17,6 +17,7 @@ As a general disclaimer, do not attempt to access or interface with any device o
 ## Table of Contents
 
 - [Requirements](#requirements)
+- [Hands-on Demos](#hands-on-demos)
 - [Reverse Engineering](#reverse-engineering)
   * [What is Reverse Engineering?](#what-is-reverse-engineering)
   * [Getting Started with Reverse Engineering](#getting-started-with-reverse-engineering)
@@ -36,7 +37,37 @@ As a general disclaimer, do not attempt to access or interface with any device o
 
 ## Requirements
 
-Most of this repository does not require code dependencies due to it being primarily resources. However, select examples will be added to demonstrate some basic tool usage. In cases where tools are being demonstrated via code, there will be a designated directory in the `src` directory with a local `README` and `requirements.txt`.
+Most of this repository does not require code dependencies due to it being primarily resources. However, select examples will be added to demonstrate some basic tool usage. In cases where tools are being demonstrated via code, there will be a designated directory in the `src` directory with a local `README` and `requirements.txt`. The [Hands-on Demos](#hands-on-demos) section lists them, and [`docs/LAB_SETUP.md`](docs/LAB_SETUP.md) covers installing the tools they use.
+
+## Hands-on Demos
+
+Small, self-contained exercises in [`src/`](src/), each with its own README listing what you need and the steps to run it. Most include their own sample data (a capture, a recording, a firmware image, or a program), so they need no hardware at all.
+
+| Demo | Topic | Hardware needed | What you do |
+| ---- | ----- | --------------- | ----------- |
+| [unknown-protocol-pcap](src/unknown-protocol-pcap/) | [Network → Protocol Analysis](#protocol-analysis) | None | Work out an undocumented binary protocol from a packet capture and write a decoder |
+| [crackme-ghidra](src/crackme-ghidra/) | [Code → Software](#software) | None | Find three hidden passwords and keys in Ghidra, then patch a check |
+| [firmware-carving](src/firmware-carving/) | [Code → Firmware](#firmware) | None | Take apart a camera's flash image and find the passwords, keys, and debug shell inside |
+| [i2c-logic-capture](src/i2c-logic-capture/) | [Hardware → Signal Analysis](#signal-analysis) | None | Decode a board's I2C boot traffic and read an EEPROM's contents with its datasheet |
+| [ook-signal-decode](src/ook-signal-decode/) | [Wireless → Sub-GHz/ISM](#sub-ghzism) | None | Demodulate a doorbell remote's radio signal into bits and find out why it can be copied |
+| [pcapng-anatomy](src/pcapng-anatomy/) | [Network → Packet Capture](#packet-capture) | None | Read what a pcapng file reveals about who captured it, and decrypt its HTTPS with keys stored in the file |
+| [benchcam-network-triage](src/benchcam-network-triage/) | [Network → Protocol Analysis](#protocol-analysis) | None | Triage a camera's traffic in Wireshark and find a backdoor being used, then write the timeline |
+| [uart-baud-hunt](src/uart-baud-hunt/) | [Hardware → Signal Analysis](#signal-analysis) | None | Find an unknown baud rate, decode a boot log, and see what a bootloader console reveals |
+| [spi-flash-dump](src/spi-flash-dump/) | [Hardware → Signal Analysis](#signal-analysis) | None | Decode a bootloader reading its SPI flash and rebuild the firmware it read |
+| [can-bus-reverse](src/can-bus-reverse/) | [Hardware → Signal Analysis](#signal-analysis) | None | Reverse a car's CAN bus from a log and a driver's notes: doors, locks, speed, RPM, counters, checksums |
+| [power-side-channel](src/power-side-channel/) | [Hardware → Side-channel Analysis](#side-channel-analysis) | None | Recover a keypad's PIN from its power traces in 40 guesses instead of 10,000, then fix the code that leaked it |
+| [fsk-sensor-decode](src/fsk-sensor-decode/) | [Wireless → Sub-GHz/ISM](#sub-ghzism) | None | Demodulate a temperature sensor's FSK signal, match its bytes to your notes, spot the neighbor's sensor, and identify its CRC |
+| [ble-advertising-pcap](src/ble-advertising-pcap/) | [Wireless → Bluetooth](#bluetooth) | None | Identify every device in a BLE sniffer capture, decode what they broadcast, and follow a phone through its address changes |
+| [usb-hid-capture](src/usb-hid-capture/) | [Hardware → Signal Analysis](#signal-analysis) | None | Decode keystrokes from a Windows USB capture, recover a typed password, and catch a fake flash drive typing a command |
+| [dotnet-ilspy](src/dotnet-ilspy/) | [Code → Software](#software) | None | Decompile a .NET app to find a hidden password, write a license keygen, and decrypt the API key in its resources |
+| [pyinstaller-unpack](src/pyinstaller-unpack/) | [Code → Software](#software) | None | Take apart a PyInstaller program, read its Python bytecode, and recover an API token, a leftover staging key, and a hidden PIN |
+| [obfuscated-script-triage](src/obfuscated-script-triage/) | [Code → Software](#software) | None | Peel an obfuscated script's layers without running it, read the hidden payload, and extract its IOCs |
+| [file-format-reversing](src/file-format-reversing/) | [Code → Software](#software) | None | Reverse an undocumented binary capture format by comparing sample files, then write a parser and verify its checksum |
+| [serial-monitoring](src/serial-monitoring/) | [Hardware → Signal Analysis](#signal-analysis) | A USB-serial device | Find a serial port and read a device's output from Python |
+| [flash-with-ttl-cable](src/flash-with-ttl-cable/) | [Hardware → Signal Analysis](#signal-analysis) | A board without USB, two USB-TTL adapters | Upload firmware over a plain UART, then watch two serial streams |
+| [avr-firmware-extract](src/avr-firmware-extract/) | [Code → Firmware](#firmware) | Two Arduino Uno-class boards | Read the flash off an AVR you own and disassemble it |
+
+The no-hardware demos are a good place to start. [`docs/TESTING.md`](docs/TESTING.md) records which demos have been checked on which operating systems.
 
 ## Reverse Engineering
 
@@ -347,6 +378,8 @@ Oscilloscopes and logic analyzers capture timing relationships and signal charac
 
 ---
 
+> **Hands-on:** [i2c-logic-capture](src/i2c-logic-capture/) (no hardware), [serial-monitoring](src/serial-monitoring/), [flash-with-ttl-cable](src/flash-with-ttl-cable/), [uart-baud-hunt](src/uart-baud-hunt/) (no hardware), [spi-flash-dump](src/spi-flash-dump/) (no hardware), [can-bus-reverse](src/can-bus-reverse/) (no hardware), [usb-hid-capture](src/usb-hid-capture/) (no hardware)
+
 #### Power Analysis
 
 Power analysis examines the device's power consumption patterns to gather information about internal operations. Current (as in, amperage) measurements during different operational states (ON, OFF, startup, power down, standby, etc.) reveal functional blocks and their activity levels. This analysis can also find where components may be isolated on a board only when the device is powered off (such sections can occur when power is run to a section of the PCB through an IC or MOSFET).
@@ -378,6 +411,8 @@ Side-channel analysis exploits unintended information leakage that may happen th
   * Analyze power consumption patterns to identify algorithm information and potentially extract cryptographic keys
 
 ---
+
+> **Hands-on:** [power-side-channel](src/power-side-channel/) (no hardware)
 
 #### Fault Injection
 
@@ -460,6 +495,8 @@ See the following tables for specific tool examples:
 
 ---
 
+> **Hands-on:** [crackme-ghidra](src/crackme-ghidra/) (no hardware), [dotnet-ilspy](src/dotnet-ilspy/) (no hardware), [pyinstaller-unpack](src/pyinstaller-unpack/) (no hardware), [obfuscated-script-triage](src/obfuscated-script-triage/) (no hardware), [file-format-reversing](src/file-format-reversing/) (no hardware)
+
 #### Firmware
 
 Firmware is low-level software embedded in hardware, providing basic instructions for device operation and interaction with hardware components. Firmware is typically stored in non-volatile memory (e.g., flash memory) and is crucial for the device to boot up and perform basic functions. This section is distinct from [Software](#software) in that software (and software analysis) encompasses a broader range of programs that interact with the device firmware to perform specific tasks.
@@ -495,6 +532,8 @@ See the following tables for specific tool examples:
 - Locate and identify physical interface ports/pins and attempt to physically extract
 
 ---
+
+> **Hands-on:** [firmware-carving](src/firmware-carving/) (no hardware), [avr-firmware-extract](src/avr-firmware-extract/)
 
 #### Embedded
 
@@ -691,6 +730,8 @@ Protocol analysis is typically performed using specialized Bluetooth sniffers li
 
 ---
 
+> **Hands-on:** [ble-advertising-pcap](src/ble-advertising-pcap/) (no hardware)
+
 #### RFID/NFC
 
 RFID (Radio Frequency Identification) and NFC (Near Field Communication) analysis examines near-field communication systems used for contactless identification, payment processing, access control, and data transfer applications. These technologies operate at various frequencies including Low Frequency (125-134 kHz), High Frequency (13.56 MHz), and Ultra High Frequency (860-960 MHz) bands. RFID tags can be either passive tags that derive power from reader fields or active tags with their own power sources. Passive RFID tags are the tags that are referred to by default as 'RFID' in this repo, and the type of RFID that is the most common in included examples. RFID tags are most popularly used in inventory tracking (e.g., libraries, factories, warehouses, medications, etc.).
@@ -732,6 +773,8 @@ Many implementations for technology using Sub-GHz and ISM bands rely on weak or 
 - Identifying communication protocols and message formats
 
 ---
+
+> **Hands-on:** [ook-signal-decode](src/ook-signal-decode/) (no hardware), [fsk-sensor-decode](src/fsk-sensor-decode/) (no hardware)
 
 #### Cellular/Mobile
 
@@ -849,6 +892,8 @@ This type of analysis includes dissecting packet structures and identifying prot
 
 ---
 
+> **Hands-on:** [unknown-protocol-pcap](src/unknown-protocol-pcap/) (no hardware), [benchcam-network-triage](src/benchcam-network-triage/) (no hardware)
+
 #### Packet Capture
 
 Packet capture focuses on collecting and storing network traffic for analysis. This requires a planned (ideally strategic) placement of capture points (hardware and software) and understanding of network topology.
@@ -859,6 +904,8 @@ Packet capture focuses on collecting and storing network traffic for analysis. T
 - Implementing filtered capture to collect specific traffic types
 
 ---
+
+> **Hands-on:** [pcapng-anatomy](src/pcapng-anatomy/) (no hardware)
 
 #### Network Security
 
@@ -953,7 +1000,7 @@ Not all listed tools are necessary for all approaches. Tools listed in this sect
 | Plastic opening tools (spudgers, picks) | Non-conductive prying, cable disconnection | $10-15 | • [iFixit Jimmy / Opening Tools](https://www.ifixit.com/products/jimmy) &nbsp; • [iSesamo Opening Tool](https://www.ifixit.com/products/isesamo-opening-tool) |
 | Magnifying glass / USB microscope | Component inspection, marking identification | $5-50 | • [Adafruit USB Microscope](https://www.adafruit.com/product/636) &nbsp; • Generic stand-mounted lighted loupe |
 | **Electrical Measurement** | | | |
-| Multimeter | Voltage, current, resistance measurements | $20-100 | • [Fluke 87V Industrial Multimeter](https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-87v) &nbsp; • [Klein Tools MM600](https://www.kleintools.com/catalog/digital-multimeters/auto-ranging-digital-multimeter-600v) |
+| Multimeter | Voltage, current, resistance measurements | $20-100 (entry), $300+ (professional) | • [Fluke 87V Industrial Multimeter](https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-87v) &nbsp; • [Klein Tools MM600](https://www.kleintools.com/catalog/digital-multimeters/auto-ranging-digital-multimeter-600v) |
 | Oscilloscope (entry-level) | Signal analysis, timing measurements | $300-800 | • [Rigol DHO800 series](https://www.rigolna.com/) &nbsp; • [Siglent SDS1104X-E](https://siglentna.com/) |
 | Power supply (variable bench) | Controlled power delivery, voltage testing | $50-200 | • [Korad/Tekpower KA3005D](https://www.tekpower.us/) &nbsp; • [Riden RD6006 module](https://www.ruidengkeji.com/) |
 | **Workspace and Safety** | | | |
@@ -993,7 +1040,7 @@ These support [Signal Analysis](#signal-analysis) and general bus/protocol work.
 | [DSLogic (DreamSourceLab)](https://www.dreamsourcelab.com/) | Higher-rate/deeper logic capture | $100-300 | More sample depth and speed than FX2 clones; uses DSView. |
 | [Digilent Analog Discovery 3](https://digilent.com/) | Combined oscilloscope + logic analyzer + pattern generator | $300-500 | USB all-in-one bench instrument; useful where space or budget is tight. |
 | Entry oscilloscope (e.g., [Rigol DS1054Z](https://www.rigol.com/)) | Analog waveform capture, timing, signal integrity | $350-450 | Ubiquitous budget 4-channel scope; huge community support. |
-| [Bus Pirate](http://dangerousprototypes.com/docs/Bus_Pirate) | Interactive multi-protocol bus interface | $30-50 | Also listed under [Firmware Tools](#firmware-tools); good for poking unknown SPI/I2C/UART buses. |
+| [Bus Pirate](https://docs.buspirate.com/) ([v3/v4 legacy docs](http://dangerousprototypes.com/docs/Bus_Pirate)) | Interactive multi-protocol bus interface | $30-50 | Also listed under [Firmware Tools](#firmware-tools); good for poking unknown SPI/I2C/UART buses. |
 | [Tigard](https://github.com/tigard-tools/tigard) | FT2232H multi-protocol interface board | $40-50 | Open-source; UART/JTAG/SWD/SPI/I2C with proper level shifting. |
 | [Glasgow Interface Explorer](https://glasgow-embedded.org/) | Versatile, scriptable digital interface tool | $150-250 | FPGA-based with a growing applet ecosystem. |
 
@@ -1089,11 +1136,11 @@ Firmware work splits into two phases: **extraction** (getting the bytes off the 
 | ---- | ------- | ----- | ----- |
 | [flashrom](https://www.flashrom.org/) | Read/write SPI/LPC/FWH flash chips | No | Pairs with a CH341A or compatible programmer for in-/out-of-circuit dumping. |
 | CH341A programmer | Cheap SPI/I2C flash programmer | No | Very common low-cost option; widely documented. Watch the 3.3 V vs 5 V mod note. |
-| [Bus Pirate](http://dangerousprototypes.com/docs/Bus_Pirate) | Multi-protocol bus interface (SPI, I2C, UART, JTAG) | No | Swiss-army knife for talking to unknown buses. |
+| [Bus Pirate](https://docs.buspirate.com/) ([v3/v4 legacy docs](http://dangerousprototypes.com/docs/Bus_Pirate)) | Multi-protocol bus interface (SPI, I2C, UART, JTAG) | No | Swiss-army knife for talking to unknown buses. |
 | [OpenOCD](https://openocd.org/) | On-chip debugging, JTAG/SWD flash access | No | Open standard for JTAG/SWD operations and firmware dumping. |
 | [SEGGER J-Link](https://www.segger.com/products/debug-probes/j-link/) | JTAG/SWD debug probe | Yes (EDU version available) | Reliable, broad chip support; J-Link EDU for non-commercial use. |
 | FT2232H breakout | USB-to-JTAG/UART/SPI bridge | No | Common bridge chip for custom interfacing. |
-| [JTAGulator](http://www.grandideastudio.com/jtagulator/) | Identify JTAG/UART pinouts on unknown headers | Yes | Saves enormous time enumerating mystery test points. |
+| [JTAGulator](https://www.grandideastudio.com/jtagulator/) ([source](https://github.com/grandideastudio/jtagulator)) | Identify JTAG/UART pinouts on unknown headers | Yes | Saves enormous time enumerating mystery test points. |
 | Logic analyzer (Saleae / cheap clones) | Capture & decode bus traffic | Varies | [Saleae](https://www.saleae.com/) for polished software; sub-$15 8-ch clones run with [sigrok/PulseView](https://sigrok.org/). |
 | `dd`, `picocom`, `minicom`, `screen` | Serial console / raw reads | No | Standard Linux utilities for UART bootloader and console interaction. |
 
@@ -1343,49 +1390,76 @@ In this section is a collection of books and websites for further reading. No si
 
 This section provides a beginner-friendly launch point to more specific terminology, techniques, and best practices. To keep this accessible, some terms are a bit simplified and may link to other references.
 
+- **ACK / NAK** — Acknowledge / Not Acknowledge. On I2C, the receiver pulls the data line low on the 9th clock to acknowledge a byte; leaving it high is a NAK.
+- **ACK polling** — Repeatedly addressing an EEPROM after a write until it acknowledges, which shows its internal write cycle has finished.
 - **API** — Application Programming Interface. A defined way for programs/components to talk to each other.
+- **Baud rate** — Symbols per second on a serial line. Both ends of a UART must agree on it, or the data comes out garbled.
 - **BLE** — Bluetooth Low Energy. Power-efficient Bluetooth variant (4.0+) common in IoT and wearables.
 - **BOM** — Bill of Materials. The list of components that make up a device.
+- **Bootloader** — Small program that runs first on a device; it starts the main firmware and often accepts new firmware (e.g., over a UART).
+- **Checksum / CRC** — A short value computed from data so corruption can be detected. A CRC (Cyclic Redundancy Check) is a stronger kind of checksum.
 - **CTF** — Capture The Flag. A practice/competition format with security or RE challenges.
 - **Debugger** — Tool that runs a program with the ability to pause, step, and inspect memory/registers at runtime.
 - **Decompiler** — Tool that converts a binary into approximate high-level source code.
+- **Device tree (DTB)** — A data structure that describes a board's hardware (memory, buses, flash partitions) to the Linux kernel; DTB is its compiled, binary form.
 - **Disassembler** — Tool that converts a binary into assembly instructions.
+- **Dissector** — Wireshark's name for a protocol decoder. Custom dissectors can be written in Lua.
 - **DUT** — Device Under Test. The device currently being investigated.
 - **Embedded** — A computing system with a dedicated function inside a larger device.
+- **Endianness** — The byte order of multi-byte numbers: little-endian puts the least significant byte first, big-endian the most significant.
+- **Entropy** — A measure of how random data looks. Compressed and encrypted data have high entropy; text, code, and padding are lower.
 - **ESD** — Electrostatic Discharge. Static electricity that can damage components; mitigated with straps/mats.
+- **Fixed code** — A remote or key fob that sends the same code every time, so a recording of it can be replayed. Compare rolling code.
 - **FPGA** — Field-Programmable Gate Array. Reconfigurable logic hardware.
 - **Firmware** — Low-level software stored on a device that controls its hardware.
 - **GATT** — Generic Attribute Profile. The data structure BLE devices use to expose services/characteristics.
 - **GPIO** — General-Purpose Input/Output. Configurable pins on a microcontroller/SoC.
 - **Hardware** — The physical components of a device.
+- **Hex dump** — A view of raw bytes as hexadecimal, usually with offsets and an ASCII column.
 - **I2C** — Inter-Integrated Circuit. A common two-wire serial bus for chip-to-chip communication.
 - **IoT** — Internet of Things. Networked everyday/embedded devices.
+- **IQ samples** — The raw output of an SDR: pairs of in-phase (I) and quadrature (Q) values that together describe the signal's amplitude and phase.
 - **ISM** — Industrial, Scientific, and Medical radio bands (often unlicensed).
 - **ISP** — In-System Programming. Programming/reading a chip while it's on the board.
 - **JTAG** — Joint Test Action Group. A standard hardware debug/boundary-scan interface.
 - **LAN** — Local Area Network.
+- **Logic analyzer** — A tool that records digital signals (highs and lows) on several wires at once, for decoding buses like I2C, SPI, and UART.
 - **LoRa / LoRaWAN** — Long-range, low-power RF modulation (LoRa) and its networking protocol (LoRaWAN).
+- **Magic number** — A fixed value at the start of a file or structure that identifies its format (e.g., `89 50 4E 47` for PNG).
 - **MCU** — Microcontroller Unit. A single chip with CPU, memory, and peripherals.
 - **MQTT** — Lightweight publish/subscribe messaging protocol common in IoT.
 - **NDEF** — NFC Data Exchange Format. The standard record format carried by NFC tags.
 - **NFC** — Near Field Communication. Very short-range (13.56 MHz) contactless communication.
+- **OOK** — On-Off Keying. The simplest radio modulation: the carrier is switched on and off to send data.
 - **OS** — Operating System.
 - **OSINT** — Open-Source Intelligence. Information gathered from publicly available sources.
+- **Page write** — Writing several bytes to an EEPROM or flash chip in one operation, up to the chip's page size and within one page.
 - **PAN** — Personal Area Network (see also: LAN, WAN, WLAN).
+- **Patching** — Changing bytes in a compiled program to change its behavior, such as reversing or removing a check.
+- **pcap / pcapng** — Packet capture file formats. pcapng ("next generation") adds multiple interfaces, comments, and other metadata to the older pcap format.
 - **PCB** — Printed Circuit Board.
+- **PWM** — Pulse-Width Modulation. Encoding information in how long a pulse lasts; many simple remotes send a 0 and a 1 as short and long pulses.
+- **Repeated start** — An I2C START sent without a STOP first, so the controller keeps the bus while switching from writing to reading.
 - **RF** — Radio Frequency.
 - **RFID** — Radio Frequency Identification. Contactless tags read by RF readers.
+- **Rolling code** — A remote or key fob that sends a different code each time (usually an encrypted counter), so a recording can't simply be replayed.
 - **RX** — Receive (as opposed to transmit).
 - **SDR** — Software-Defined Radio. Radio where signal processing is done in software.
+- **Signature scanning** — Searching a file for known magic numbers to find embedded formats (what binwalk does); it can report false matches.
 - **SoC** — System on a Chip. Multiple subsystems integrated onto one chip.
 - **Software** — Programs that run on top of an OS or device to perform tasks.
 - **SPI** — Serial Peripheral Interface. A common synchronous serial bus (often used for flash chips).
+- **SquashFS** — A compressed, read-only Linux filesystem common in embedded device firmware.
+- **Stripped binary** — A compiled program with its symbol names (function and variable names) removed.
 - **SWD** — Serial Wire Debug. A two-pin debug interface common on ARM chips.
+- **Sync / preamble** — A recognizable pattern at the start of a transmission or frame that tells the receiver where the data begins.
 - **TX** — Transmit.
 - **UART** — Universal Asynchronous Receiver/Transmitter. A common serial console/communication interface.
+- **uImage** — The U-Boot bootloader's image format: a 64-byte header (with name, size, and CRC) in front of a kernel or other payload.
 - **WAN** — Wide Area Network.
 - **WiFi** — IEEE 802.11 wireless networking.
 - **WLAN** — Wireless Local Area Network.
+- **XOR** — Exclusive OR. A bit operation that undoes itself (`x ^ k ^ k == x`), so it's often used for simple encoding.
 
 ## References
 

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Output from the demos
+src/firmware-carving/extracted/
+src/firmware-carving/_*.extracted/
+src/firmware-carving/extractions/
+src/avr-firmware-extract/firmware.*
+src/avr-firmware-extract/firmware_annotated.asm
+*_patched
+*_patched.exe
+src/pcapng-anatomy/no-keys.pcapng
+src/pcapng-anatomy/old.pcap
+src/pcapng-anatomy/forced.pcap
+src/benchcam-network-triage/solution/_tmp.pcap
+src/spi-flash-dump/rebuilt.bin
+src/spi-flash-dump/miso.bin
+src/spi-flash-dump/miso.txt
+src/can-bus-reverse/plot.png

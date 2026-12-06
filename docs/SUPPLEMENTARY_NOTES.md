@@ -228,12 +228,16 @@ Six to eight demos that map onto the four core topics, scale from "no special ge
 
 ### 2. Firmware carving with binwalk (Code → Firmware)
 
+> **Built:** a no-hardware version is in [`src/firmware-carving/`](../src/firmware-carving/).
+
 - **Topic(s):** Firmware, Computer/File-Format Notes
 - **Gear:** A firmware image legally downloaded from a manufacturer's support site; a Linux VM with binwalk/unblob.
 - **Demo:** Run `file`, then `binwalk` and `binwalk --entropy`, then extract the filesystem. Walk the extracted root: `etc/passwd`, hardcoded config, version strings via `strings`. Identify the architecture and one component you could look up a CVE for.
 - **Objective:** Demystify "firmware" — show that an image is just packed filesystems + a kernel, and that triage tools reveal a lot fast. Reinforces the entropy → "is it encrypted?" intuition.
 
 ### 3. I2C/SPI sniffing with a logic analyzer (Hardware → Signal Analysis)
+
+> **Built:** a no-hardware version is in [`src/i2c-logic-capture/`](../src/i2c-logic-capture/).
 
 - **Topic(s):** Signal Analysis, Component ID
 - **Gear:** A breakout sensor (e.g., an I2C temp sensor or EEPROM), microcontroller as the bus master, a cheap logic analyzer + PulseView (sigrok).
@@ -248,6 +252,8 @@ Six to eight demos that map onto the four core topics, scale from "no special ge
 - **Objective:** Make the BLE attack surface concrete and low-cost, and surface the privacy lesson (devices that broadcast identifiers/data openly). Owned-device only.
 
 ### 5. ISM-band sensor decode with rtl_433 (Wireless → Sub-GHz/ISM)
+
+> **Built:** a no-hardware version is in [`src/ook-signal-decode/`](../src/ook-signal-decode/).
 
 - **Topic(s):** Sub-GHz/ISM, SDR basics
 - **Gear:** An RTL-SDR dongle (receive-only) and `rtl_433`; a 433 MHz device you own (weather station, doorbell, TPMS in your own car, etc.).

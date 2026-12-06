@@ -1,0 +1,18 @@
+BenchTemp TH-3 notes (my sensor, the one on the bench shelf)
+
+Recorded with an RTL-SDR at 433.92 MHz, 250 kS/s. The sensor sends about
+once a minute, so I cut the dead air out of the recording and kept only the
+transmissions (in order). I wrote down what the indoor display showed after
+each of MY sensor's transmissions:
+
+  #  when    what I did                               display showed
+  -  ------  ---------------------------------------  --------------------------
+  1  09:02   sensor on the shelf                      CH1  21.3 C  45 %
+  2  09:03   held it in my hand for a minute          CH1  21.7 C  44 %
+  3  09:41   put it outside on the window ledge       CH1  -3.4 C  81 %  battery icon on!
+  4  10:15   brought it in, new batteries,            CH3  19.8 C  50 %
+             moved the channel switch to 3,
+             re-paired the display (hold CH button)
+
+There are five transmissions in the recording, not four. One of them isn't
+mine. Neighbor's?

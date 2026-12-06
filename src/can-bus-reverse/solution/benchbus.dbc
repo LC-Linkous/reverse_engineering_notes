@@ -1,0 +1,53 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: ECM ABS BCM GW
+
+BO_ 201 ENGINE_STATUS: 8 ECM
+ SG_ EngineSpeed : 7|16@0+ (0.25,0) [0|16383.75] "rpm" GW
+ SG_ ThrottlePosition : 23|8@0+ (1,0) [0|100] "%" GW
+ SG_ RollingCounter : 48|4@1+ (1,0) [0|15] "" GW
+ SG_ Checksum : 63|8@0+ (1,0) [0|255] "" GW
+
+BO_ 416 VEHICLE_SPEED: 8 ABS
+ SG_ VehicleSpeed : 7|16@0+ (0.01,0) [0|655.35] "km/h" GW
+ SG_ Gear : 23|8@0+ (1,0) [0|3] "" GW
+ SG_ BrakePressed : 24|1@1+ (1,0) [0|1] "" GW
+
+BO_ 753 LIGHTS: 4 BCM
+ SG_ TurnLeft : 0|1@1+ (1,0) [0|1] "" GW
+ SG_ TurnRight : 1|1@1+ (1,0) [0|1] "" GW
+ SG_ Hazard : 2|1@1+ (1,0) [0|1] "" GW
+ SG_ Headlights : 15|8@0+ (1,0) [0|2] "" GW
+
+BO_ 948 DOORS: 4 BCM
+ SG_ DriverDoorOpen : 0|1@1+ (1,0) [0|1] "" GW
+ SG_ PassengerDoorOpen : 1|1@1+ (1,0) [0|1] "" GW
+ SG_ RearLeftDoorOpen : 2|1@1+ (1,0) [0|1] "" GW
+ SG_ RearRightDoorOpen : 3|1@1+ (1,0) [0|1] "" GW
+ SG_ LockState : 15|8@0+ (1,0) [0|255] "" GW
+
+BO_ 1001 LOCK_COMMAND: 4 BCM
+ SG_ Command : 7|8@0+ (1,0) [0|2] "" GW
+ SG_ Source : 15|8@0+ (1,0) [0|2] "" GW
+
+BO_ 1264 ODOMETER: 8 GW
+ SG_ Odometer : 0|32@1+ (0.1,0) [0|429496729.5] "km" GW
+ SG_ FuelLevel : 39|8@0+ (1,0) [0|100] "%" GW
+
+BO_ 1440 TEMPERATURES: 8 GW
+ SG_ CabinTemp : 7|8@0+ (1,-40) [-40|215] "degC" GW
+ SG_ OutsideTemp : 15|8@0+ (1,-40) [-40|215] "degC" GW
+
+BO_ 1777 HEARTBEAT: 2 GW
+ SG_ Counter : 7|8@0+ (1,0) [0|255] "" GW
+
+CM_ "Made-up vehicle bus for the can-bus-reverse demo. IDs 0x100 and 0x260 never change and are left undecoded.";
+VAL_ 416 Gear 0 "P" 1 "R" 2 "N" 3 "D" ;
+VAL_ 948 LockState 0 "Unlocked" 15 "Locked" ;
+VAL_ 1001 Command 1 "Lock" 2 "Unlock" ;
+VAL_ 1001 Source 1 "Key fob" 2 "Interior button" ;
+VAL_ 753 Headlights 0 "Off" 1 "Low" 2 "High" ;

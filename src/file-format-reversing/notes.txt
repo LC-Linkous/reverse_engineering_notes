@@ -1,0 +1,20 @@
+BenchLab .bcap captures - lab notebook
+========================================
+
+What each file is supposed to contain. Nothing here says how the
+bytes are laid out; that's what you're working out.
+
+capture_01.bcap  (276 bytes)
+    2 channels (CH1, CH2), 50 samples at 1 kHz, device BL-204, calibrated. Both channels in volts: 50 Hz sine around 1.65 V, CH2 a quarter cycle ahead of CH1.
+
+capture_02.bcap  (808 bytes)
+    3 channels (CH1, CH2 in volts, TEMP in degrees C), 120 samples at 1 kHz, device BL-204, calibrated. TEMP drifts slowly upward from about 24 C.
+
+capture_03.bcap  (464 bytes)
+    1 channel (CH1 in amps), 200 samples at 500 Hz, device BL-915-X, NOT calibrated, event-marking enabled. CH1 is a 10 Hz current ripple around 0.4 A.
+
+capture_04.bcap  (864 bytes)
+    1 channel (PROBE, raw counts, no scaling), 400 samples at 8 kHz, device BL-915-X, not calibrated. A 120 Hz waveform.
+
+capture_05.bcap  (276 bytes)
+    Same settings as capture_01 (2 channels, 50 samples, 1 kHz, BL-204), but this file was flagged as possibly corrupted on copy. Is it? The format has a way to check.

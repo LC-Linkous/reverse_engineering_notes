@@ -1,0 +1,21 @@
+Drive notes - test car, Thursday 2025-11-21, parking lot loop
+Logger on the OBD-II port (candump -l), started before I got in.
+Times are rough, counted from when I started the logger.
+
+ ~1 s    opened the driver's door and got in
+ ~3 s    closed the door
+ ~4 s    locked the doors (button on the door panel)
+ ~6 s    started the engine; headlights come on by themselves
+ ~8 s    foot on the brake
+~10 s    shifted into Drive
+~12 s    pulled away, sped up gently to about 50 km/h
+~25 s    left turn signal on, for 5 or 6 seconds
+~35 s    braked, came to a stop by about 42 s
+~44 s    hazard lights on for a few seconds
+~49 s    foot on the brake, shifted to Park at about 50 s
+~52 s    unlocked with the key fob
+~53 s    my passenger opened their door, closed it at about 55 s
+~58 s    engine off, stopped the logger a moment later
+
+The logger's scan tool was also asking the car for engine RPM once a
+second the whole time (standard OBD-II request).
