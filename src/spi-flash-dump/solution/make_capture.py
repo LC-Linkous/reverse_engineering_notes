@@ -1,10 +1,10 @@
 """
-Generate the SPI capture for this demo: the (made-up) BenchCam BC-200's
+Generate the SPI capture for this demo: the (made-up) ExampleCam200's
 bootloader reading its W25Q40CL SPI flash at power-up, recorded with a
 4-channel logic analyzer clipped onto the chip.
 
 The data on the wire is the real content of the firmware-carving image
-(../../firmware-carving/benchcam-bc200-v1.4.2.bin), so students can rebuild
+(../../firmware-carving/examplecam200-v1.4.2.bin), so students can rebuild
 those regions byte for byte and check them with the header's CRC32s.
 
 Channels (unlabeled, as a logic analyzer would name them):
@@ -28,7 +28,7 @@ import os
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGE = os.path.join(HERE, "..", "..", "firmware-carving", "benchcam-bc200-v1.4.2.bin")
+IMAGE = os.path.join(HERE, "..", "..", "firmware-carving", "examplecam200-v1.4.2.bin")
 OUT = os.path.join(HERE, "..", "boot-spi.sr")
 
 SAMPLE_RATE = 8_000_000   # 4 samples per 2 MHz clock period

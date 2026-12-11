@@ -5,7 +5,7 @@ Spoilers for [the exercise](../README.md).
 | File | Purpose |
 | --- | --- |
 | `rebuild_flash.py` | Decodes the SPI straight from the `.sr`, rebuilds the image, checks the CRC32s (`--compare` checks against the firmware-carving image) |
-| `make_capture.py` | Generates `../boot-spi.sr` from `../../firmware-carving/benchcam-bc200-v1.4.2.bin` |
+| `make_capture.py` | Generates `../boot-spi.sr` from `../../firmware-carving/examplecam200-v1.4.2.bin` |
 
 ## The transactions
 
@@ -14,7 +14,7 @@ Spoilers for [the exercise](../README.md).
 | 1 | `AB 00 00 00` | `12` | Release from power-down, then the device ID (`12` = W25Q40) |
 | 2 | `9F` | `EF 40 13` | JEDEC ID: Winbond (`EF`), SPI NOR (`40`), 2^19 bytes = 512 KiB (`13`) |
 | 3 | `05` | `00` | Status register 1: not busy, writes not enabled, no block protection |
-| 4 | `03 00 00 00` | 256 bytes | Read 0x000000: the BCFW header page |
+| 4 | `03 00 00 00` | 256 bytes | Read 0x000000: the ECFW header page |
 | 5 | `03 00 10 00` | 4096 bytes | Read 0x001000: the dtb partition |
 | 6 | `0B 00 20 00` + 1 dummy | 122,880 bytes | Fast read 0x002000: the whole 120 KiB kernel partition |
 
@@ -39,8 +39,8 @@ Spoilers for [the exercise](../README.md).
    speeds); skip it.
 6. They match `bootcmd`: `sf read ... 0x1000 0x1000` (the device tree) and
    `sf read ... 0x2000 0x1e000` (the kernel). The first read, the header page,
-   is U-Boot reading the BCFW header before it boots.
-7. `BCFW`: the custom firmware header from firmware-carving, with its
+   is U-Boot reading the ECFW header before it boots.
+7. `ECFW`: the custom firmware header from firmware-carving, with its
    6-entry partition table and CRC32s.
 8. The header CRC, **dtb**, and **kernel** check out. rootfs, splash, update,
    and config weren't read: the bootloader only loads what it needs to start the
@@ -49,7 +49,7 @@ Spoilers for [the exercise](../README.md).
 9. The device tree at 0x1000 and the U-Boot uImage at 0x2000 (with its gzip
    payload): the same results as scanning the original image, for those regions.
 
-`python rebuild_flash.py --compare ../../firmware-carving/benchcam-bc200-v1.4.2.bin`
+`python rebuild_flash.py --compare ../../firmware-carving/examplecam200-v1.4.2.bin`
 shows all three read regions are identical to the original.
 
 ## Rebuilding

@@ -1,23 +1,23 @@
 """
-Build benchcam-bc200-v1.4.2.bin: a made-up 512 KiB flash image for a
+Build examplecam200-v1.4.2.bin: a made-up 512 KiB flash image for a
 made-up camera, assembled from the same kinds of parts real firmware has.
 
 Needs Linux with: mksquashfs (squashfs-tools), mkimage (u-boot-tools),
 dtc (device-tree-compiler), openssl, and Python's Pillow.
     sudo apt install squashfs-tools u-boot-tools device-tree-compiler openssl python3-pil
 
-    python build_image.py                    # writes ../benchcam-bc200-v1.4.2.bin
+    python build_image.py                    # writes ../examplecam200-v1.4.2.bin
     python build_image.py --seed 9 -o variant.bin
 
 Flash layout (erase-block aligned; unused space is 0xFF, like erased flash):
 
-    0x00000  header   BCFW header with a partition table (little-endian)
+    0x00000  header   ECFW header with a partition table (little-endian)
     0x01000  dtb      flattened device tree
     0x02000  kernel   U-Boot uImage, gzip-compressed payload
     0x20000  rootfs   SquashFS (gzip)
     0x60000  splash   PNG boot logo
-    0x62000  update   "BCUP" header + encrypted-looking payload
-    0x70000  config   key=value settings store ("BCNV")
+    0x62000  update   "ECUP" header + encrypted-looking payload
+    0x70000  config   key=value settings store ("ECNV")
 """
 
 import argparse
@@ -33,7 +33,7 @@ import zlib
 
 from PIL import Image, ImageDraw
 
-MODEL = "BenchCam BC-200"
+MODEL = "ExampleCam200"
 VERSION = "1.4.2"
 BUILD_DATE = "2025-10-14"
 EPOCH = "1760400000"  # 2025-10-14, used for every timestamp so builds repeat
@@ -50,8 +50,8 @@ LAYOUT = [  # name, offset, max size
 
 DTS = """/dts-v1/;
 / {
-    model = "BenchCam BC-200";
-    compatible = "benchcam,bc200";
+    model = "ExampleCam200";
+    compatible = "examplecam,ec200";
     #address-cells = <1>;
     #size-cells = <1>;
 
@@ -85,32 +85,32 @@ DTS = """/dts-v1/;
 ROOTFS_FILES = {
     "etc/passwd": (
         "root:x:0:0:root:/root:/bin/sh\n"
-        "admin:x:1000:1000:BenchCam admin:/home/admin:/bin/sh\n"
+        "admin:x:1000:1000:ExampleCam admin:/home/admin:/bin/sh\n"
         "nobody:x:65534:65534:nobody:/nonexistent:/bin/false\n"
     ),
     "etc/banner": f"{MODEL} firmware {VERSION} (build {BUILD_DATE})\n",
-    "etc/benchcam/device.conf": (
-        "# BenchCam device settings\n"
-        "model=BC-200\n"
+    "etc/examplecam/device.conf": (
+        "# ExampleCam device settings\n"
+        "model=ExampleCam200\n"
         "admin_user=admin\n"
-        "admin_pass=benchcam123\n"
-        "cloud_url=https://cloud.benchcam.example/api/v1\n"
-        "cloud_api_key=BCK-EXAMPLE-4f2a9c7e1d8b6035\n"
+        "admin_pass=examplecam123\n"
+        "cloud_url=https://cloud.examplecam.example/api/v1\n"
+        "cloud_api_key=ECK-EXAMPLE-4f2a9c7e1d8b6035\n"
         "stream_port=8554\n"
     ),
     "etc/init.d/rcS": (
         "#!/bin/sh\n"
         "mount -t proc proc /proc\n"
         "mount -t sysfs sys /sys\n"
-        "hostname bc200\n"
-        "/usr/sbin/benchcamd -c /etc/benchcam/device.conf &\n"
+        "hostname ec200\n"
+        "/usr/sbin/examplecamd -c /etc/examplecam/device.conf &\n"
         "/usr/sbin/httpd -h /www -p 80 &\n"
         "# TODO: remove before release (factory debug)\n"
         "telnetd -p 2323 -l /bin/sh &\n"
     ),
     "www/index.html": (
-        "<!doctype html>\n<html><head><title>BenchCam BC-200</title></head>\n"
-        "<body><h1>BenchCam BC-200</h1><p>Firmware 1.4.2</p>\n"
+        "<!doctype html>\n<html><head><title>ExampleCam200</title></head>\n"
+        "<body><h1>ExampleCam200</h1><p>Firmware 1.4.2</p>\n"
         "<form action=\"/cgi-bin/login.cgi\" method=\"post\">\n"
         "<input name=\"user\"> <input name=\"pass\" type=\"password\"> <button>Log in</button>\n"
         "</form></body></html>\n"
@@ -119,7 +119,7 @@ ROOTFS_FILES = {
         "#!/bin/sh\necho 'Content-Type: text/plain'\necho\n"
         "cat /etc/banner\nuptime\n"
     ),
-    "usr/share/benchcam/VERSION": f"{VERSION}\n",
+    "usr/share/examplecam/VERSION": f"{VERSION}\n",
 }
 
 
@@ -128,7 +128,7 @@ def run(*cmd, **kw):
 
 
 def build_dtb(tmp):
-    src, out = os.path.join(tmp, "bc200.dts"), os.path.join(tmp, "bc200.dtb")
+    src, out = os.path.join(tmp, "ec200.dts"), os.path.join(tmp, "ec200.dtb")
     open(src, "w").write(DTS)
     run("dtc", "-q", "-I", "dts", "-O", "dtb", "-o", out, src)
     return open(out, "rb").read()
@@ -138,13 +138,13 @@ def build_kernel(tmp, rng):
     # Not a real kernel: a version banner and some symbol-like text, plus
     # filler standing in for machine code. Enough for strings and gzip to find.
     text = [
-        "Linux version 4.19.232-benchcam (builder@bc-build) "
+        "Linux version 4.19.232-examplecam (builder@ec-build) "
         "(gcc version 9.3.0 (Buildroot 2021.02)) #1 PREEMPT Tue Oct 14 09:12:44 UTC 2025\n",
         "Booting Linux on physical CPU 0x0\n",
         "Kernel command line: console=ttyS0,115200 root=/dev/mtdblock3\n",
     ]
     for i in range(1500):
-        text.append(f"bc200_{rng.choice(['isp', 'spi', 'gpio', 'wdt', 'eth'])}_{i:04x}\n")
+        text.append(f"ec200_{rng.choice(['isp', 'spi', 'gpio', 'wdt', 'eth'])}_{i:04x}\n")
     payload = "".join(text).encode() + rng.randbytes(40_000)
     raw = os.path.join(tmp, "Image.gz")
     with open(raw, "wb") as f:
@@ -172,14 +172,14 @@ def build_rootfs(tmp):
         return subprocess.run(["openssl", "passwd", "-6", "-salt", salt, pw],
                               check=True, capture_output=True, text=True).stdout.strip()
     open(os.path.join(root, "etc/shadow"), "w").write(
-        f"root:{crypt('toor', 'bc200root')}:20375:0:99999:7:::\n"
-        f"admin:{crypt('benchcam123', 'bc200adm')}:20375:0:99999:7:::\n"
+        f"root:{crypt('toor', 'ec200root')}:20375:0:99999:7:::\n"
+        f"admin:{crypt('examplecam123', 'ec200adm')}:20375:0:99999:7:::\n"
         "nobody:*:20375:0:99999:7:::\n")
     os.chmod(os.path.join(root, "etc/shadow"), 0o600)
 
     # A TLS key and certificate baked into the image: a classic finding.
     run("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "3650",
-        "-subj", "/CN=bc200.benchcam.example/O=BenchCam (example)",
+        "-subj", "/CN=ec200.examplecam.example/O=ExampleCam (example)",
         "-keyout", os.path.join(root, "etc/ssl/private/server.key"),
         "-out", os.path.join(root, "etc/ssl/certs/server.crt"), stderr=subprocess.DEVNULL)
 
@@ -194,8 +194,8 @@ def build_splash():
     d = ImageDraw.Draw(im)
     d.rectangle([4, 4, 155, 59], outline=(90, 170, 220), width=2)
     d.ellipse([14, 18, 42, 46], outline=(90, 170, 220), width=3)
-    d.text((54, 18), "BenchCam", fill=(230, 240, 250))
-    d.text((54, 34), "BC-200", fill=(150, 190, 220))
+    d.text((54, 18), "ExampleCam", fill=(230, 240, 250))
+    d.text((54, 34), "Model 200", fill=(150, 190, 220))
     buf = io.BytesIO()
     im.save(buf, "PNG", optimize=True)
     return buf.getvalue()
@@ -205,25 +205,25 @@ def build_update(rng):
     # Plain header, then a payload that looks like AES output: no signature,
     # uniform bytes. The key isn't in the image, so it can't be opened.
     body = rng.randbytes(48 * 1024)
-    return b"BCUP" + struct.pack("<HH", 1, 0) + rng.randbytes(16) + struct.pack("<I", len(body)) + body
+    return b"ECUP" + struct.pack("<HH", 1, 0) + rng.randbytes(16) + struct.pack("<I", len(body)) + body
 
 
 def build_config(rng):
-    serial = f"BC2-{rng.randint(0, 99999):05d}"
+    serial = f"EC2-{rng.randint(0, 99999):05d}"
     pairs = [
         ("serial", serial), ("hw_rev", "C"), ("wifi_ssid", "BenchLab"),
         ("wifi_psk", "correct-horse-lab"), ("telnet_enabled", "1"),
         ("cloud_enabled", "1"), ("tz", "UTC"),
     ]
     blob = b"".join(f"{k}={v}".encode() + b"\x00" for k, v in pairs)
-    return b"BCNV" + struct.pack("<I", len(blob)) + blob + b"\x00"
+    return b"ECNV" + struct.pack("<I", len(blob)) + blob + b"\x00"
 
 
 def header(parts):
     entries = b""
     for name, off, data in parts:
         entries += struct.pack("<8sIII", name.encode(), off, len(data), zlib.crc32(data))
-    body = (b"BCFW" + struct.pack("<HH", 1, len(parts)) +
+    body = (b"ECFW" + struct.pack("<HH", 1, len(parts)) +
             MODEL.encode().ljust(16, b"\x00") + VERSION.encode().ljust(16, b"\x00") +
             BUILD_DATE.encode().ljust(16, b"\x00") + struct.pack("<I", FLASH_SIZE) + entries)
     return body + struct.pack("<I", zlib.crc32(body))
@@ -231,8 +231,8 @@ def header(parts):
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    ap = argparse.ArgumentParser(description="Build the BenchCam BC-200 practice firmware image.")
-    ap.add_argument("-o", "--output", default=os.path.join(here, "..", "benchcam-bc200-v1.4.2.bin"))
+    ap = argparse.ArgumentParser(description="Build the ExampleCam200 practice firmware image.")
+    ap.add_argument("-o", "--output", default=os.path.join(here, "..", "examplecam200-v1.4.2.bin"))
     ap.add_argument("--seed", type=int, default=200, help="Seed for the filler bytes and serial. Default: 200.")
     args = ap.parse_args()
     for tool in ("dtc", "mkimage", "mksquashfs", "openssl"):

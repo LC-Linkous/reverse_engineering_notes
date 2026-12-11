@@ -36,10 +36,10 @@ From `python decode_i2c.py` (`S` = START, `Sr` = repeated START, `P` = STOP):
 
    | Offset | Bytes | Meaning |
    | --- | --- | --- |
-   | 0x00 | `42 43` | Magic `BC` |
+   | 0x00 | `45 43` | Magic `EC` |
    | 0x02 | `02` | Record version 2 |
    | 0x03 | `05` | Flags |
-   | 0x04 | `42 43 32 2D 30 30 34 31 37 00` | Serial number `BC2-00417` |
+   | 0x04 | `45 43 32 2D 30 30 34 31 37 00` | Serial number `EC2-00417` |
    | 0x0E | `02 00 5E 10 04 17` | MAC address 02:00:5E:10:04:17 (the `02` marks it locally administered) |
    | 0x14 | `D6 FF` | −42, so a −0.42 °C temperature offset |
    | 0x16 | `00 00` | Reserved |

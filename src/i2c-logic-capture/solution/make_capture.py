@@ -106,10 +106,10 @@ class Bus:
 def eeprom_image(boot_count, service_code):
     mem = bytearray(b"\xff" * 256)
     rec = bytearray(32)
-    rec[0:2] = b"BC"                                  # magic
+    rec[0:2] = b"EC"                                  # magic
     rec[2] = 0x02                                     # record version
     rec[3] = 0x05                                     # flags
-    rec[4:14] = b"BC2-00417".ljust(10, b"\x00")       # serial number
+    rec[4:14] = b"EC2-00417".ljust(10, b"\x00")       # serial number
     rec[14:20] = bytes([0x02, 0x00, 0x5E, 0x10, 0x04, 0x17])  # MAC address
     rec[20:22] = struct.pack("<h", -42)               # temperature offset, 0.01 C
     rec[22:24] = b"\x00\x00"

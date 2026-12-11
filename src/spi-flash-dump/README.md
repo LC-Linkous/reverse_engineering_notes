@@ -1,6 +1,6 @@
 # SPI Flash Dump
 
-The (made-up) BenchCam BC-200 keeps its firmware on an 8-pin SPI flash chip.
+The (made-up) ExampleCam200 keeps its firmware on an 8-pin SPI flash chip.
 A logic analyzer was clipped onto the chip with a test clip while the camera
 powered up, and it recorded the bootloader reading from it. Identify the
 signals, decode the flash commands with the chip's datasheet, and rebuild
@@ -121,7 +121,7 @@ Questions 7–9 go with this step.
 
 **The image (step 4)**
 
-7. The first read starts with `42 43 46 57`. What is it? Decode its
+7. The first read starts with `45 43 46 57`. What is it? Decode its
    partition table (or reuse your notes from firmware-carving).
 8. Rebuild the image. Check the header's CRC32 for each partition you have.
    Which partitions can you verify, and which can't you? Why weren't the
@@ -150,7 +150,7 @@ Questions 7–9 go with this step.
 - Write the whole rebuild in one script that reads `boot-spi.sr` directly:
   it's a ZIP holding raw samples, one byte per sample, one bit per channel.
 - Compare your rebuilt regions with
-  `../firmware-carving/benchcam-bc200-v1.4.2.bin`, byte for byte.
+  `../firmware-carving/examplecam200-v1.4.2.bin`, byte for byte.
 
 ## Troubleshooting
 

@@ -15,7 +15,7 @@ file when you test a demo on a new system or change one.
 | i2c-logic-capture | ⚠️ | ⬜ | ⬜ | Decoded with sigrok-cli 0.7.2 and the Python decoder; the PulseView GUI steps haven't been run |
 | ook-signal-decode | ⚠️ | ⬜ | ⬜ | rtl_433 23.11 and the Python scripts tested; URH and inspectrum not run |
 | pcapng-anatomy | ⚠️ | ⬜ | ⬜ | capinfos, tshark, and editcap tested; the Wireshark GUI steps haven't been run |
-| benchcam-network-triage | ⚠️ | ⬜ | ⬜ | Checked with tshark (fields, Export Objects, Decode As, Follow); the Wireshark GUI steps haven't been run |
+| examplecam-network-triage | ⚠️ | ⬜ | ⬜ | Checked with tshark (fields, Export Objects, Decode As, Follow); the Wireshark GUI steps haven't been run |
 | uart-baud-hunt | ⚠️ | ⬜ | ⬜ | Decoded with sigrok-cli 0.7.2 and the Python decoder; the PulseView GUI steps haven't been run |
 | spi-flash-dump | ⚠️ | ⬜ | ⬜ | Decoded with sigrok-cli 0.7.2 (spi + spiflash) and rebuilt with the Python script; the PulseView GUI steps haven't been run |
 | can-bus-reverse | ⚠️ | ⬜ | ⬜ | `can_log.py`, cantools with the DBC, and tshark tested; vcan replay and SavvyCAN not run |
@@ -76,7 +76,7 @@ it before:
 - [ ] `python carve.py scan`, `entropy`, `strings`, `hex`, `extract`, `dtb` all run
 - [ ] `extract` unpacks the filesystem on this OS (PySquashfsImage)
 - [ ] binwalk (version: ____) scan, `-E`, and `-e` behave as the README says; extraction folder name: ____
-- [ ] `openssl passwd -6 -salt bc200adm benchcam123` matches the `admin` hash
+- [ ] `openssl passwd -6 -salt ec200adm examplecam123` matches the `admin` hash
 - [ ] Answers in `solution/README.md` match what you see
 
 ### i2c-logic-capture
@@ -107,7 +107,7 @@ it before:
 - [ ] `editcap -F pcap` refuses; `-T ether` writes a broken file as described
 - [ ] `python pcapng_blocks.py` and `python solution/pcapng_dump.py` run
 
-### benchcam-network-triage
+### examplecam-network-triage
 
 - [ ] Capture File Properties, Protocol Hierarchy, Endpoints (with manufacturers), and Conversations match `solution/README.md`
 - [ ] MQTT login, topics, and the broker's command are readable
@@ -130,7 +130,7 @@ it before:
 - [ ] SPI decoder (mode 0) and stacked SPI flash decoder decode the six transactions
 - [ ] `sigrok-cli -B spi=miso` and `-A spi=miso-data` work as the README says
 - [ ] A student-style rebuild passes the header, dtb, and kernel CRC32s
-- [ ] `python solution/rebuild_flash.py --compare ../firmware-carving/benchcam-bc200-v1.4.2.bin` reports identical regions
+- [ ] `python solution/rebuild_flash.py --compare ../firmware-carving/examplecam200-v1.4.2.bin` reports identical regions
 
 ### can-bus-reverse
 

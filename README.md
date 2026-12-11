@@ -51,7 +51,7 @@ Small, self-contained exercises in [`src/`](src/), each with its own README list
 | [i2c-logic-capture](src/i2c-logic-capture/) | [Hardware → Signal Analysis](#signal-analysis) | None | Decode a board's I2C boot traffic and read an EEPROM's contents with its datasheet |
 | [ook-signal-decode](src/ook-signal-decode/) | [Wireless → Sub-GHz/ISM](#sub-ghzism) | None | Demodulate a doorbell remote's radio signal into bits and find out why it can be copied |
 | [pcapng-anatomy](src/pcapng-anatomy/) | [Network → Packet Capture](#packet-capture) | None | Read what a pcapng file reveals about who captured it, and decrypt its HTTPS with keys stored in the file |
-| [benchcam-network-triage](src/benchcam-network-triage/) | [Network → Protocol Analysis](#protocol-analysis) | None | Triage a camera's traffic in Wireshark and find a backdoor being used, then write the timeline |
+| [examplecam-network-triage](src/examplecam-network-triage/) | [Network → Protocol Analysis](#protocol-analysis) | None | Triage a camera's traffic in Wireshark and find a backdoor being used, then write the timeline |
 | [uart-baud-hunt](src/uart-baud-hunt/) | [Hardware → Signal Analysis](#signal-analysis) | None | Find an unknown baud rate, decode a boot log, and see what a bootloader console reveals |
 | [spi-flash-dump](src/spi-flash-dump/) | [Hardware → Signal Analysis](#signal-analysis) | None | Decode a bootloader reading its SPI flash and rebuild the firmware it read |
 | [can-bus-reverse](src/can-bus-reverse/) | [Hardware → Signal Analysis](#signal-analysis) | None | Reverse a car's CAN bus from a log and a driver's notes: doors, locks, speed, RPM, counters, checksums |
@@ -892,7 +892,7 @@ This type of analysis includes dissecting packet structures and identifying prot
 
 ---
 
-> **Hands-on:** [unknown-protocol-pcap](src/unknown-protocol-pcap/) (no hardware), [benchcam-network-triage](src/benchcam-network-triage/) (no hardware)
+> **Hands-on:** [unknown-protocol-pcap](src/unknown-protocol-pcap/) (no hardware), [examplecam-network-triage](src/examplecam-network-triage/) (no hardware)
 
 #### Packet Capture
 

@@ -1,8 +1,8 @@
-# BenchCam Network Triage
+# ExampleCam Network Triage
 
 The technician from [pcapng-anatomy](../pcapng-anatomy/) went back to bench 3,
 mirrored every port on the bench switch to their laptop, and rebooted the
-(made-up) BenchCam BC-200 camera. The capture covers about 95 seconds.
+(made-up) ExampleCam200 camera. The capture covers about 95 seconds.
 Most of it is the camera doing camera things. Some of it isn't. Work through
 it with Wireshark's standard triage tools, the way you would with an
 unfamiliar capture, and write up what happened.
@@ -64,7 +64,7 @@ Then open a terminal in this folder:
 
 ```
 git clone https://github.com/LC-Linkous/reverse_engineering_notes.git
-cd reverse_engineering_notes/src/benchcam-network-triage
+cd reverse_engineering_notes/src/examplecam-network-triage
 ```
 
 ### 2. Get the overview

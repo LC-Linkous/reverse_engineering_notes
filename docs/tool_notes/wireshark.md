@@ -60,6 +60,6 @@ unfamiliar capture.
 
 - [unknown-protocol-pcap](../../src/unknown-protocol-pcap/)
 - [pcapng-anatomy](../../src/pcapng-anatomy/)
-- [benchcam-network-triage](../../src/benchcam-network-triage/)
+- [examplecam-network-triage](../../src/examplecam-network-triage/)
 - [ble-advertising-pcap](../../src/ble-advertising-pcap/)
 - [usb-hid-capture](../../src/usb-hid-capture/)

@@ -1,6 +1,6 @@
 # Firmware Carving
 
-A flash dump from a (made-up) network camera, the BenchCam BC-200. Work out
+A flash dump from a (made-up) network camera, the ExampleCam200. Work out
 what's inside it, extract the pieces, and go through the filesystem the way
 you would a real device's firmware.
 
@@ -75,7 +75,7 @@ pip install -r requirements.txt
 Check it worked:
 
 ```
-python carve.py scan benchcam-bc200-v1.4.2.bin
+python carve.py scan examplecam200-v1.4.2.bin
 ```
 
 You should see a short table of offsets and formats, starting with a device
@@ -87,18 +87,18 @@ Look at the file from the outside first:
 
 | Look at | carve.py | Other tools |
 | --- | --- | --- |
-| What type is it? | — | `file benchcam-bc200-v1.4.2.bin` (Linux, macOS, WSL, Git Bash) |
-| Readable text | `python carve.py strings benchcam-bc200-v1.4.2.bin` | `strings -t x benchcam-bc200-v1.4.2.bin` |
-| The first bytes | `python carve.py hex benchcam-bc200-v1.4.2.bin --offset 0 --length 0xA0` | `xxd -l 160 benchcam-bc200-v1.4.2.bin` |
-| Entropy | `python carve.py entropy benchcam-bc200-v1.4.2.bin` | `binwalk -E benchcam-bc200-v1.4.2.bin` |
+| What type is it? | — | `file examplecam200-v1.4.2.bin` (Linux, macOS, WSL, Git Bash) |
+| Readable text | `python carve.py strings examplecam200-v1.4.2.bin` | `strings -t x examplecam200-v1.4.2.bin` |
+| The first bytes | `python carve.py hex examplecam200-v1.4.2.bin --offset 0 --length 0xA0` | `xxd -l 160 examplecam200-v1.4.2.bin` |
+| Entropy | `python carve.py entropy examplecam200-v1.4.2.bin` | `binwalk -E examplecam200-v1.4.2.bin` |
 
 Questions 1–4 below go with this step.
 
 ### 4. Scan for known formats
 
 ```
-python carve.py scan benchcam-bc200-v1.4.2.bin
-binwalk benchcam-bc200-v1.4.2.bin
+python carve.py scan examplecam200-v1.4.2.bin
+binwalk examplecam200-v1.4.2.bin
 ```
 
 Compare the two lists. Questions 5–6 go with this step.
@@ -106,13 +106,13 @@ Compare the two lists. Questions 5–6 go with this step.
 ### 5. Extract
 
 ```
-python carve.py extract benchcam-bc200-v1.4.2.bin -o extracted
-binwalk -e benchcam-bc200-v1.4.2.bin
+python carve.py extract examplecam200-v1.4.2.bin -o extracted
+binwalk -e examplecam200-v1.4.2.bin
 ```
 
 `carve.py` writes each part to `extracted/`, named by its offset, and unpacks
 the filesystem into `extracted/020000_squashfs-root/`. binwalk writes to a
-folder whose name depends on its version (`_benchcam-bc200-v1.4.2.bin.extracted/`
+folder whose name depends on its version (`_examplecam200-v1.4.2.bin.extracted/`
 for 2.x, `extractions/` for 3.x).
 
 ### 6. Go through what you extracted
@@ -182,7 +182,7 @@ editor. Questions 7–10 go with this step.
 **Stretch goals**
 
 - Check whether the `admin` password in `etc/shadow` is the same as the one
-  in `etc/benchcam/device.conf`, without cracking anything: hash the plain-text
+  in `etc/examplecam/device.conf`, without cracking anything: hash the plain-text
   password with the same salt (the part between the second and third `$`) and compare.
   `openssl passwd -6 -salt <salt> <password>` does it.
 - Verify one partition's CRC32 from the header table (Python's `zlib.crc32`).
@@ -201,7 +201,7 @@ editor. Questions 7–10 go with this step.
 
 | File | Purpose |
 | --- | --- |
-| `benchcam-bc200-v1.4.2.bin` | The 512 KiB flash image to analyze |
+| `examplecam200-v1.4.2.bin` | The 512 KiB flash image to analyze |
 | `carve.py` | Cross-platform triage tool: scan, entropy, strings, hex, extract, dtb |
 | `requirements.txt` | Python dependency (`PySquashfsImage`) |
 | `solution/` | Spoilers: layout, answers, and the script that builds the image |

@@ -4,10 +4,10 @@ Reference solution: rebuild the flash contents from the SPI capture.
 Decodes SPI mode 0 straight from the .sr file (plain Python), splits it into
 transactions on CS#, interprets the flash commands, writes every byte that
 was read into a 512 KiB image (unread bytes stay 0xFF, like erased flash),
-then checks the BCFW header's CRC32s against what was rebuilt.
+then checks the ECFW header's CRC32s against what was rebuilt.
 
     python rebuild_flash.py                    # ../boot-spi.sr -> rebuilt.bin
-    python rebuild_flash.py --compare ../../firmware-carving/benchcam-bc200-v1.4.2.bin
+    python rebuild_flash.py --compare ../../firmware-carving/examplecam200-v1.4.2.bin
 """
 
 import argparse
@@ -86,11 +86,11 @@ def main():
     print(f"\nWrote {a.output}")
 
     # Check the header's partition table against what was rebuilt.
-    if image[:4] == b"BCFW":
+    if image[:4] == b"ECFW":
         count = struct.unpack_from("<H", image, 6)[0]
         end = 60 + 20 * count
         hdr_ok = zlib.crc32(image[:end]) == struct.unpack_from("<I", image, end)[0]
-        print(f"\nBCFW header, {count} partitions, header CRC {'OK' if hdr_ok else 'BAD'}")
+        print(f"\nECFW header, {count} partitions, header CRC {'OK' if hdr_ok else 'BAD'}")
         for i in range(count):
             pname, off, size, crc = struct.unpack_from("<8sIII", image, 60 + 20 * i)
             covered = any(s <= off and off + size <= s + n for s, n in read_map)

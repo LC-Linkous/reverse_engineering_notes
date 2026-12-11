@@ -14,7 +14,7 @@ tend to get stuck, and how to make your own versions. Every demo's
 | [i2c-logic-capture](../src/i2c-logic-capture/) | Hardware → Signal Analysis | ~1 h | None | — | [solution/README.md](../src/i2c-logic-capture/solution/README.md) |
 | [ook-signal-decode](../src/ook-signal-decode/) | Wireless → Sub-GHz/ISM | 1–2 h | None | — | [solution/README.md](../src/ook-signal-decode/solution/README.md) |
 | [pcapng-anatomy](../src/pcapng-anatomy/) | Network → Packet Capture | ~1 h | None | Wireshark basics; firmware-carving (optional) | [solution/README.md](../src/pcapng-anatomy/solution/README.md) |
-| [benchcam-network-triage](../src/benchcam-network-triage/) | Network → Protocol Analysis | 1½–2 h | None | Wireshark basics; firmware-carving and pcapng-anatomy (optional) | [solution/README.md](../src/benchcam-network-triage/solution/README.md) |
+| [examplecam-network-triage](../src/examplecam-network-triage/) | Network → Protocol Analysis | 1½–2 h | None | Wireshark basics; firmware-carving and pcapng-anatomy (optional) | [solution/README.md](../src/examplecam-network-triage/solution/README.md) |
 | [uart-baud-hunt](../src/uart-baud-hunt/) | Hardware → Signal Analysis | ~1 h | None | i2c-logic-capture (PulseView basics) | [solution/README.md](../src/uart-baud-hunt/solution/README.md) |
 | [spi-flash-dump](../src/spi-flash-dump/) | Hardware → Signal Analysis | 1–2 h | None | uart-baud-hunt; firmware-carving | [solution/README.md](../src/spi-flash-dump/solution/README.md) |
 | [can-bus-reverse](../src/can-bus-reverse/) | Hardware → Signal Analysis | 1½–2 h | None | unknown-protocol-pcap (the same compare-many-messages method) | [solution/README.md](../src/can-bus-reverse/solution/README.md) |
@@ -44,13 +44,13 @@ and checksums) that the rest reuse.
 **Hardware track:** serial-monitoring → flash-with-ttl-cable →
 avr-firmware-extract → firmware-carving (the same questions, on a bigger image).
 
-**The BenchCam story:** firmware-carving → pcapng-anatomy →
-benchcam-network-triage follow one made-up camera. The firmware has a
+**The ExampleCam story:** firmware-carving → pcapng-anatomy →
+examplecam-network-triage follow one made-up camera. The firmware has a
 telnet backdoor and a shared API key; the technician's first capture shows
 that key being rejected as revoked; the second shows the backdoor being used
 from a device nobody can explain. Each stands alone, but together they make a
 good capstone. i2c-logic-capture is from the same product family (both use
-`BC2-` serial numbers) and fits alongside, with the same lesson: secrets
+`EC2-` serial numbers) and fits alongside, with the same lesson: secrets
 stored where anyone with a probe can read them.
 
 ## Where students get stuck
@@ -70,8 +70,8 @@ stored where anyone with a probe can read them.
 | ook-signal-decode | Taking rtl_433's product name as proof | A decoder identifies a format, not a product |
 | pcapng-anatomy | Not seeing the metadata at all | It's in **Statistics → Capture File Properties**, not in the packet list |
 | pcapng-anatomy | Expecting the hostnames to come from DNS packets | Question 7: the Name Resolution Block |
-| benchcam-network-triage | Port 2323 traffic shows only as data | **Decode As** TELNET; Wireshark only decodes telnet on port 23 by default |
-| benchcam-network-triage | Expecting Tools → Credentials to find the passwords | It doesn't cover form logins, MQTT, or RTSP; question 10 is about finding them by hand |
+| examplecam-network-triage | Port 2323 traffic shows only as data | **Decode As** TELNET; Wireshark only decodes telnet on port 23 by default |
+| examplecam-network-triage | Expecting Tools → Credentials to find the passwords | It doesn't cover form logins, MQTT, or RTSP; question 10 is about finding them by hand |
 | uart-baud-hunt | Measuring one bit and getting 125000 or 111111 baud | At 1 MHz sampling, a bit is 8 or 9 samples: measure several bits and round to a standard rate |
 | spi-flash-dump | The kernel's CRC fails | The fast read's dummy byte; or the -B output includes command-phase bytes and needs splitting per transaction |
 | spi-flash-dump | Trusting the decoder's chip name (W25Q80DV) | Question 4: the JEDEC ID's capacity byte and the datasheet |
@@ -109,7 +109,7 @@ describe the format and the method, so they still apply; only the values change.
 | i2c-logic-capture | `python solution/make_capture.py --boot-count 41 --service-code 2604` | Boot count, checksum, service code |
 | ook-signal-decode | `python solution/make_recording.py --remote-id 0x1F00D --seed 3` | Remote ID, noise |
 | pcapng-anatomy | Edit `shb(...)` / `idb(...)` in `solution/make_pcapng.py` and rerun | Machine details, comments, names; `capture_tls.py` (Linux, root) records a new TLS session |
-| benchcam-network-triage | Edit the functions and timings in `solution/make_capture.py` and rerun | Passwords, telnet commands, the outside address, beacon interval |
+| examplecam-network-triage | Edit the functions and timings in `solution/make_capture.py` and rerun | Passwords, telnet commands, the outside address, beacon interval |
 | uart-baud-hunt | `python solution/make_capture.py --baud 57600 -o variant` | Baud rate (edit `PRINTENV`/`BOOT` to match the log text) |
 | spi-flash-dump | `python solution/make_capture.py` (regenerate after rebuilding the firmware-carving image) | Follows the firmware-carving image |
 | can-bus-reverse | Change event times in `state()` in `solution/make_log.py` (and `drive_notes.txt`) | Event times; signal layout (keep `benchbus.dbc` in step) |

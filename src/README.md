@@ -15,7 +15,7 @@ Python dependencies, a `requirements.txt`.
 | Demo | Topic | Gear | What it shows |
 | ---- | ----- | ---- | ------------- |
 | [`pcapng-anatomy/`](pcapng-anatomy/) | Network → Packet Capture / Forensics | None (capture included) | Find everything a shared capture file reveals beyond its packets: machine details, interfaces, comments, hostnames, and embedded TLS keys. |
-| [`benchcam-network-triage/`](benchcam-network-triage/) | Network → Protocol Analysis / Forensics | None (capture included) | Triage a camera's network traffic in Wireshark: passwords in plain text, a recovered snapshot, a telnet backdoor in use, and a heartbeat to an outside address. |
+| [`examplecam-network-triage/`](examplecam-network-triage/) | Network → Protocol Analysis / Forensics | None (capture included) | Triage a camera's network traffic in Wireshark: passwords in plain text, a recovered snapshot, a telnet backdoor in use, and a heartbeat to an outside address. |
 | [`uart-baud-hunt/`](uart-baud-hunt/) | Hardware → Signal Analysis | None (capture included) | Measure an unknown baud rate on a logic capture of a camera's serial console, decode its boot log, and see what the bootloader prompt gives away. |
 | [`spi-flash-dump/`](spi-flash-dump/) | Hardware → Signal Analysis / Firmware | None (capture included) | Decode a bootloader reading SPI flash, using the chip's datasheet, and rebuild the firmware regions it read, verified by CRC32. |
 | [`can-bus-reverse/`](can-bus-reverse/) | Hardware → Automotive / CAN | None (log included) | Match a driver's notes to a car's CAN log to find each signal's ID, bytes, and scaling, then see why an unauthenticated unlock command matters. |

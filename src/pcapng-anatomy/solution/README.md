@@ -19,7 +19,7 @@ From `python pcapng_dump.py`:
 | Interface 0 | `eth0`: Ethernet, microseconds, `\Device\NPF_{6B1E…}`, "Ethernet 2 (Intel(R) Ethernet Connection (7) I219-LM)", 192.168.50.5/24, MAC `8c:16:45:57:a3:e1`, filter `not port 3389` |
 | Interface 1 | `tun0`: Raw IP, nanoseconds, "lab-vpn (WireGuard Tunnel)", 10.8.0.6/24 |
 | Decryption Secrets | A TLS key log (NSS key log format) for the camera's session |
-| Name Resolution | 203.0.113.50 = cloud.benchcam.example, 10.20.0.15 = files.lab.internal, 192.168.50.23 = bc200-bench3.lab.internal, 192.168.50.1 = sw-bench.lab.internal |
+| Name Resolution | 203.0.113.50 = cloud.examplecam.example, 10.20.0.15 = files.lab.internal, 192.168.50.23 = ec200-bench3.lab.internal, 192.168.50.1 = sw-bench.lab.internal |
 | 38 Enhanced Packets | 21 on interface 0, 17 on interface 1 (with direction flags); three have comments |
 | 2 Interface Statistics | Interface 0: 21 received, 0 dropped. Interface 1: 19 received, **2 dropped** |
 
@@ -27,7 +27,7 @@ From `python pcapng_dump.py`:
 
 1. A Windows 11 (23H2) laptop with an Intel i7-8665U, capturing with Dumpcap
    (Wireshark 4.2.6). The capture comment says it was "-jlee", working ticket
-   #4471: the BC-200 at bench 3 won't register with the cloud. eth0 is a
+   #4471: the ExampleCam200 at bench 3 won't register with the cloud. eth0 is a
    mirror of the bench switch port, tun0 is their VPN.
 2. Two. eth0: Ethernet, microsecond timestamps, 192.168.50.5/24, the
    Intel I219-LM network chip. tun0: raw IP, **nanosecond** timestamps,
@@ -56,7 +56,7 @@ From `python pcapng_dump.py`:
    it had resolved, and Wireshark uses them (with Resolve Network Addresses
    on). Internal hostnames leak this way even when no DNS packets do.
 8. A `POST /api/v1/register` with JSON:
-   `{"serial":"BC2-78578","model":"BC-200","firmware":"1.4.2","api_key":"BCK-EXAMPLE-4f2a9c7e1d8b6035"}`.
+   `{"serial":"EC2-78578","model":"ExampleCam200","firmware":"1.4.2","api_key":"ECK-EXAMPLE-4f2a9c7e1d8b6035"}`.
    The cloud answers `401 Unauthorized`:
    `{"error":"api_key_revoked","detail":"This key was revoked on 2025-11-03. Re-provision the device."}`.
    That's the ticket: the camera's API key was revoked (the ticket notes say
@@ -65,7 +65,7 @@ From `python pcapng_dump.py`:
    the key is the same in every camera's firmware, which is probably why it
    was revoked.
 9. Without keys, the session is TLS 1.3 to 203.0.113.50:443. The ClientHello
-   is in the clear, including the server name (SNI) `cloud.benchcam.example`;
+   is in the clear, including the server name (SNI) `cloud.examplecam.example`;
    the certificate is encrypted in TLS 1.3. The sizes and timing of the
    records are still there: a small request, a small reply, and the server
    closing the connection right away.

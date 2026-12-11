@@ -1,6 +1,6 @@
 # UART Baud Hunt
 
-The (made-up) BenchCam BC-200's board has an unlabeled 4-pin header. A logic
+The (made-up) ExampleCam200's board has an unlabeled 4-pin header. A logic
 analyzer was clipped to two of its pins while the camera booted, and someone
 typed at it. Nobody wrote down the serial settings. Work out the baud rate
 from the signal, decode the console, and find out what the boot log and the

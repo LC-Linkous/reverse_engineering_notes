@@ -138,7 +138,7 @@ Questions 11–12 go with this step.
    other, none are. What does the direction tell you that addresses alone
    might not?
 7. Wireshark shows hostnames for some addresses, including
-   `bc200-bench3.lab.internal` and `sw-bench.lab.internal`. There are no DNS
+   `ec200-bench3.lab.internal` and `sw-bench.lab.internal`. There are no DNS
    packets for those names in the file. Where do the names come from?
 
 **The ticket (step 4)**

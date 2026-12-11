@@ -23,10 +23,10 @@ OUT = os.path.join(HERE, "source")
 PORT = 8443
 
 REQUEST_BODY = json.dumps({
-    "serial": "BC2-78578",
-    "model": "BC-200",
+    "serial": "EC2-78578",
+    "model": "ExampleCam200",
     "firmware": "1.4.2",
-    "api_key": "BCK-EXAMPLE-4f2a9c7e1d8b6035",
+    "api_key": "ECK-EXAMPLE-4f2a9c7e1d8b6035",
 }, separators=(",", ":"))
 
 RESPONSE_BODY = json.dumps({"error": "api_key_revoked",
@@ -37,8 +37,8 @@ RESPONSE_BODY = json.dumps({"error": "api_key_revoked",
 def make_cert(tmp):
     key, crt = os.path.join(tmp, "k.pem"), os.path.join(tmp, "c.pem")
     subprocess.run(["openssl", "req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:P-256",
-                    "-nodes", "-days", "3650", "-subj", "/CN=cloud.benchcam.example/O=BenchCam (example)",
-                    "-addext", "subjectAltName=DNS:cloud.benchcam.example",
+                    "-nodes", "-days", "3650", "-subj", "/CN=cloud.examplecam.example/O=ExampleCam (example)",
+                    "-addext", "subjectAltName=DNS:cloud.examplecam.example",
                     "-keyout", key, "-out", crt], check=True, capture_output=True)
     return key, crt
 
@@ -89,10 +89,10 @@ def main():
         t.start()
         ready.wait()
         with socket.create_connection(("127.0.0.1", PORT)) as raw:
-            with cctx.wrap_socket(raw, server_hostname="cloud.benchcam.example") as tls:
+            with cctx.wrap_socket(raw, server_hostname="cloud.examplecam.example") as tls:
                 body = REQUEST_BODY.encode()
-                tls.sendall(b"POST /api/v1/register HTTP/1.1\r\nHost: cloud.benchcam.example\r\n"
-                            b"User-Agent: benchcamd/1.4.2\r\nContent-Type: application/json\r\n"
+                tls.sendall(b"POST /api/v1/register HTTP/1.1\r\nHost: cloud.examplecam.example\r\n"
+                            b"User-Agent: examplecamd/1.4.2\r\nContent-Type: application/json\r\n"
                             b"Content-Length: " + str(len(body)).encode() + b"\r\n\r\n" + body)
                 reply = b""
                 while True:

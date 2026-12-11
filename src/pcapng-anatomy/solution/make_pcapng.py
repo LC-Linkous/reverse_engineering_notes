@@ -169,7 +169,7 @@ def dns_pair(t, client, client_mac, server, server_mac, sport, txid, name, answe
 def vpn_http(t):
     """Laptop fetches the ticket notes from the lab file server over the VPN."""
     notes = (
-        "Ticket #4471  BC-200 camera, bench 3 (serial BC2-78578)\n"
+        "Ticket #4471  ExampleCam200 camera, bench 3 (serial EC2-78578)\n"
         "Symptom: camera boots, gets an address, but never shows up in the cloud portal.\n"
         "Since: around 2025-11-03.\n"
         "Vendor support: 'check what the camera actually sends during registration'.\n"
@@ -220,7 +220,7 @@ def main():
     # eth0 (mirror port): the camera resolves the cloud host and registers.
     t = START + 9.871
     for tt, b in dns_pair(t, CAMERA_IP, CAMERA_MAC, GATEWAY_IP, GATEWAY_MAC, 40213, 0x7A11,
-                          "cloud.benchcam.example", CLOUD_IP):
+                          "cloud.examplecam.example", CLOUD_IP):
         eth0.append((tt, b, None))
     eth0[0] = eth0[0][:2] + ("Camera reboot finished ~2 s before this. First thing it does is look up the cloud.",)
 
@@ -249,7 +249,7 @@ def main():
 
     out = bytearray()
     out += shb(
-        opt(1, "Ticket #4471 - BC-200 at bench 3 won't register with the cloud. "
+        opt(1, "Ticket #4471 - ExampleCam200 at bench 3 won't register with the cloud. "
                "eth0 = mirror of the bench switch port, tun0 = my VPN. -jlee"),
         opt(2, "Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz (with SSE4.2)"),
         opt(3, "64-bit Windows 11 (23H2), build 22631"),
@@ -270,9 +270,9 @@ def main():
                opt(9, bytes([NSEC])),
                opt(12, "64-bit Windows 11 (23H2), build 22631"))
     out += dsb(0x544C534B, keylog)  # 'TLSK': a TLS key log, in NSS key log format
-    out += nrb([(CLOUD_IP, ["cloud.benchcam.example"]),
+    out += nrb([(CLOUD_IP, ["cloud.examplecam.example"]),
                 (FILES_IP, ["files.lab.internal"]),
-                (CAMERA_IP, ["bc200-bench3.lab.internal"]),
+                (CAMERA_IP, ["ec200-bench3.lab.internal"]),
                 (GATEWAY_IP, ["sw-bench.lab.internal"])])
 
     counts = {0: 0, 1: 0}

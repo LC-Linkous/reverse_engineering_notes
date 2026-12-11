@@ -21,14 +21,14 @@ Spoilers for [the exercise](../README.md).
 3. Garbage characters and many framing errors (the stop bit isn't high
    where the decoder expects it). At 57600, `decode_uart.py` reports about
    1,100 framing errors.
-4. U-Boot SPL and U-Boot 2021.01-benchcam, built 2025-10-14; a "BenchCam
-   BC2 SoC" (ARMv7, 600 MHz) with 64 MiB of RAM.
+4. U-Boot SPL and U-Boot 2021.01-examplecam, built 2025-10-14; a "ExampleCam
+   EC2 SoC" (ARMv7, 600 MHz) with 64 MiB of RAM.
 5. A Winbond **W25Q40CL**, 512 KiB, 256-byte pages, 4 KiB erase blocks.
 6. An `x` during the countdown, at "2", which stops autoboot and gives the
    `=>` prompt; then `printenv` and `boot`.
 7. The environment, including `bootargs=console=ttyS0,115200 root=/dev/mtdblock3
    ... mtdparts=spi0.0:4k(header),4k(dtb),120k(kernel),256k(rootfs),8k(splash),56k(update),64k(config)`,
-   the MAC address, and `serial#=BC2-78578`. The partitions:
+   the MAC address, and `serial#=EC2-78578`. The partitions:
 
    | Partition | Offset | Size |
    | --- | --- | --- |
@@ -47,9 +47,9 @@ Spoilers for [the exercise](../README.md).
    0x1000) into RAM at 0x81000000. `sf read 0x82000000 0x2000 0x1e000`: the
    kernel partition (120 KiB at 0x2000) into 0x82000000. Then `bootm` boots
    the kernel at 0x82000000 with that device tree.
-9. `benchcamd`, `httpd` on port 80, and `telnetd on :2323 (factory debug)`,
+9. `examplecamd`, `httpd` on port 80, and `telnetd on :2323 (factory debug)`,
    which is the backdoor from the firmware and the network triage demos. It
-   ends at `bc200 login:`, waiting for a login on the serial console.
+   ends at `ec200 login:`, waiting for a login on the serial console.
 10. With the prompt, they can change `bootargs` before booting, for example
     adding `init=/bin/sh` to get a root shell with no login, or point
     `bootcmd` somewhere else, or read and write flash with `sf`. A production

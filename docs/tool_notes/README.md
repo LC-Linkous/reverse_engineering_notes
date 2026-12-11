@@ -17,7 +17,7 @@ says *how to start using it*.
 | [pyserial](pyserial.md) | Hardware: serial ports from Python | serial-monitoring, flash-with-ttl-cable, avr-firmware-extract |
 | [rtl_433](rtl_433.md) | Wireless: ISM-band decoding and pulse analysis | ook-signal-decode, fsk-sensor-decode |
 | [Universal Radio Hacker](urh.md) | Wireless: demodulating and labeling signals | ook-signal-decode, fsk-sensor-decode |
-| [Wireshark](wireshark.md) | Network: captures, filters, dissectors | unknown-protocol-pcap, pcapng-anatomy, benchcam-network-triage, ble-advertising-pcap, usb-hid-capture |
+| [Wireshark](wireshark.md) | Network: captures, filters, dissectors | unknown-protocol-pcap, pcapng-anatomy, examplecam-network-triage, ble-advertising-pcap, usb-hid-capture |
 
 Installing each one is covered in [LAB_SETUP.md](../LAB_SETUP.md).
 

@@ -14,7 +14,7 @@ in the supplementary notes.
 | --- | --- | --- |
 | [Python 3.8+](#python) | All except crackme-ghidra | Yes; pyinstaller-unpack also needs 3.13 |
 | [Git](#git) | All (to get the files) | No; **Code → Download ZIP** works too |
-| [Wireshark](#wireshark) | unknown-protocol-pcap, pcapng-anatomy, benchcam-network-triage, ble-advertising-pcap, usb-hid-capture | Yes for those demos |
+| [Wireshark](#wireshark) | unknown-protocol-pcap, pcapng-anatomy, examplecam-network-triage, ble-advertising-pcap, usb-hid-capture | Yes for those demos |
 | [Ghidra + JDK](#ghidra) | crackme-ghidra | Yes for that demo |
 | [.NET runtime + ILSpy](#net-runtime-and-ilspy) | dotnet-ilspy | Yes for that demo |
 | [binwalk](#binwalk) | firmware-carving | No; `carve.py` does the same steps |

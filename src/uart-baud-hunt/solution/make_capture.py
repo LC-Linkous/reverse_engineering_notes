@@ -1,5 +1,5 @@
 """
-Generate the UART capture for this demo: the (made-up) BenchCam BC-200's
+Generate the UART capture for this demo: the (made-up) ExampleCam200's
 serial console during a boot, recorded by a logic analyzer clipped to the
 board's unlabeled debug header.
 
@@ -25,15 +25,15 @@ import zipfile
 SAMPLE_RATE = 1_000_000
 
 UBOOT_1 = """\r
-U-Boot SPL 2021.01-benchcam (Oct 14 2025 - 09:10:02 +0000)\r
+U-Boot SPL 2021.01-examplecam (Oct 14 2025 - 09:10:02 +0000)\r
 DRAM: 64 MiB\r
 Trying to boot from SPI\r
 \r
 \r
-U-Boot 2021.01-benchcam (Oct 14 2025 - 09:10:02 +0000)\r
+U-Boot 2021.01-examplecam (Oct 14 2025 - 09:10:02 +0000)\r
 \r
-CPU:   BenchCam BC2 SoC (ARMv7, 600 MHz)\r
-Model: BenchCam BC-200\r
+CPU:   ExampleCam EC2 SoC (ARMv7, 600 MHz)\r
+Model: ExampleCam200\r
 DRAM:  64 MiB\r
 SF: Detected w25q40cl with page size 256 Bytes, erase size 4 KiB, total 512 KiB\r
 In:    serial@1c28000\r
@@ -48,16 +48,16 @@ UBOOT_2 = """\x08\x08\x08 0 \r
 PRINTENV = """printenv\r
 arch=arm\r
 baudrate=115200\r
-board=bc200\r
+board=ec200\r
 bootargs=console=ttyS0,115200 root=/dev/mtdblock3 rootfstype=squashfs ro mtdparts=spi0.0:4k(header),4k(dtb),120k(kernel),256k(rootfs),8k(splash),56k(update),64k(config)\r
 bootcmd=sf probe 0; sf read 0x81000000 0x1000 0x1000; sf read 0x82000000 0x2000 0x1e000; bootm 0x82000000 - 0x81000000\r
 bootdelay=3\r
 ethaddr=02:00:5e:10:04:17\r
-serial#=BC2-78578\r
+serial#=EC2-78578\r
 stderr=serial@1c28000\r
 stdin=serial@1c28000\r
 stdout=serial@1c28000\r
-ver=U-Boot 2021.01-benchcam (Oct 14 2025 - 09:10:02 +0000)\r
+ver=U-Boot 2021.01-examplecam (Oct 14 2025 - 09:10:02 +0000)\r
 \r
 Environment size: 612/8188 bytes\r
 => """
@@ -69,9 +69,9 @@ SF: 4096 bytes @ 0x1000 Read: OK\r
 device 0 offset 0x2000, size 0x1e000\r
 SF: 122880 bytes @ 0x2000 Read: OK\r
 ## Booting kernel from Legacy Image at 82000000 ...\r
-   Image Name:   BenchCam BC-200 kernel\r
+   Image Name:   ExampleCam200 kernel\r
    Image Type:   ARM Linux Kernel Image (gzip compressed)\r
-   Data Size:    45313 Bytes = 44.3 KiB\r
+   Data Size:    45314 Bytes = 44.3 KiB\r
    Load Address: 80008000\r
    Entry Point:  80008000\r
    Verifying Checksum ... OK\r
@@ -83,9 +83,9 @@ SF: 122880 bytes @ 0x2000 Read: OK\r
 Starting kernel ...\r
 \r
 [    0.000000] Booting Linux on physical CPU 0x0\r
-[    0.000000] Linux version 4.19.232-benchcam (builder@bc-build) (gcc version 9.3.0 (Buildroot 2021.02)) #1 PREEMPT Tue Oct 14 09:12:44 UTC 2025\r
+[    0.000000] Linux version 4.19.232-examplecam (builder@ec-build) (gcc version 9.3.0 (Buildroot 2021.02)) #1 PREEMPT Tue Oct 14 09:12:44 UTC 2025\r
 [    0.000000] CPU: ARMv7 Processor [410fc075] revision 5 (ARMv7), cr=10c5387d\r
-[    0.000000] OF: fdt: Machine model: BenchCam BC-200\r
+[    0.000000] OF: fdt: Machine model: ExampleCam200\r
 [    0.000000] Memory: 59812K/65536K available\r
 [    0.000000] Kernel command line: console=ttyS0,115200 root=/dev/mtdblock3 rootfstype=squashfs ro mtdparts=spi0.0:4k(header),4k(dtb),120k(kernel),256k(rootfs),8k(splash),56k(update),64k(config)\r
 [    0.412881] spi-nor spi0.0: w25q40cl (512 Kbytes)\r
@@ -101,12 +101,12 @@ Starting kernel ...\r
 [    0.582044] VFS: Mounted root (squashfs filesystem) readonly on device 31:3.\r
 [    0.590117] Freeing unused kernel memory: 1024K\r
 [    0.601553] Run /sbin/init as init process\r
-Starting benchcamd: OK\r
+Starting examplecamd: OK\r
 Starting httpd on :80: OK\r
 Starting telnetd on :2323 (factory debug): OK\r
 \r
-BenchCam BC-200 firmware 1.4.2 (build 2025-10-14)\r
-bc200 login: """
+ExampleCam200 firmware 1.4.2 (build 2025-10-14)\r
+ec200 login: """
 
 
 class Line:
@@ -189,9 +189,9 @@ def build(baud):
     tx.idle(0.35)
     tx.send(rest[rest.index("[    0.412881]"):rest.index("[    0.582044]")], baud, gap_bits=0.1)
     tx.idle(0.15)
-    tx.send(rest[rest.index("[    0.582044]"):rest.index("Starting benchcamd")], baud)
+    tx.send(rest[rest.index("[    0.582044]"):rest.index("Starting examplecamd")], baud)
     tx.idle(0.4)
-    tx.send(rest[rest.index("Starting benchcamd"):], baud, gap_bits=0.5)
+    tx.send(rest[rest.index("Starting examplecamd"):], baud, gap_bits=0.5)
     tx.idle(0.3)
     sync()
     return bytes(t | (r << 1) for t, r in zip(tx.samples, rx.samples))
